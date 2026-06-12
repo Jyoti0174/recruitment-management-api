@@ -1,10 +1,14 @@
 # 🚀 Internship & Recruitment Management Backend
 
-## 🌐 Live Links
+## 🚀 Live Demo
 
-- **Live API:** https://recruitment-management-api.onrender.com
-- **Swagger Docs:** https://recruitment-management-api.onrender.com/api-docs
-- **Health Check:** https://recruitment-management-api.onrender.com/health
+- Demo Video: https://youtu.be/kjLlQiSWyMw
+- Live API: https://recruitment-management-api.onrender.com
+- Swagger Documentation: https://recruitment-management-api.onrender.com/api-docs
+- Health Check: https://recruitment-management-api.onrender.com/health
+- GitHub Repository: https://github.com/Jyoti0174/recruitment-management-api
+
+---
 
 A production-ready REST API backend for managing internships, candidates, and recruiters.
 
