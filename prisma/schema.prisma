@@ -1,0 +1,83 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+  ADMIN
+}
+
+enum ApplicationStatus {
+  APPLIED
+  SHORTLISTED
+  INTERVIEW_SCHEDULED
+  REJECTED
+  SELECTED
+}
+
+enum InternshipStatus {
+  OPEN
+  CLOSED
+  DRAFT
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  role         Role          @default(CANDIDATE)
+  phone        String?
+  bio          String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  internships  Internship[]  @relation("RecruiterInternships")
+  applications Application[]
+
+  @@map("users")
+}
+
+model Internship {
+  id              String           @id @default(uuid())
+  title           String
+  description     String
+  stipend         Float
+  location        String
+  skillsRequired  String[]
+  deadline        DateTime
+  status          InternshipStatus @default(OPEN)
+  recruiterId     String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  recruiter    User          @relation("RecruiterInternships", fields: [recruiterId], references: [id], onDelete: Cascade)
+  applications Application[]
+
+  @@map("internships")
+}
+
+model Application {
+  id            String            @id @default(uuid())
+  candidateId   String
+  internshipId  String
+  resumeUrl     String?
+  coverLetter   String?
+  status        ApplicationStatus @default(APPLIED)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  candidate   User       @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  internship  Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, internshipId])
+  @@map("applications")
+}

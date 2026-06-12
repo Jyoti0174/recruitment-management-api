@@ -1,0 +1,353 @@
+openapi: 3.0.0
+info:
+  title: Internship & Recruitment Management API
+  description: Backend system for managing internships, candidates, and recruiters
+  version: 1.0.0
+  contact:
+    name: API Support
+
+servers:
+  - url: http://localhost:5000/api
+    description: Development server
+  - url: https://your-live-url.com/api
+    description: Production server
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [CANDIDATE, RECRUITER, ADMIN]
+
+    Internship:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        stipend:
+          type: number
+        location:
+          type: string
+        skillsRequired:
+          type: array
+          items:
+            type: string
+        deadline:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [OPEN, CLOSED, DRAFT]
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: string
+        candidateId:
+          type: string
+        internshipId:
+          type: string
+        resumeUrl:
+          type: string
+        status:
+          type: string
+          enum: [APPLIED, SHORTLISTED, INTERVIEW_SCHEDULED, REJECTED, SELECTED]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+        data:
+          type: object
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                email:
+                  type: string
+                  example: john@example.com
+                password:
+                  type: string
+                  example: password123
+                role:
+                  type: string
+                  enum: [CANDIDATE, RECRUITER]
+                  example: CANDIDATE
+      responses:
+        '201':
+          description: Registration successful
+        '409':
+          description: Email already registered
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful with JWT token
+        '401':
+          description: Invalid credentials
+
+  /auth/profile:
+    get:
+      tags: [Auth]
+      summary: Get current user profile
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Profile fetched
+        '401':
+          description: Unauthorized
+
+  /internships:
+    get:
+      tags: [Internships]
+      summary: List all internships (with filters)
+      parameters:
+        - in: query
+          name: location
+          schema:
+            type: string
+        - in: query
+          name: skills
+          schema:
+            type: string
+          description: Comma-separated skills e.g. nodejs,react
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [OPEN, CLOSED, DRAFT]
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Internships list
+
+    post:
+      tags: [Internships]
+      summary: Create internship (Recruiter only)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Internship'
+      responses:
+        '201':
+          description: Internship created
+        '403':
+          description: Forbidden
+
+  /internships/{id}:
+    get:
+      tags: [Internships]
+      summary: Get internship by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Internship details
+        '404':
+          description: Not found
+
+    put:
+      tags: [Internships]
+      summary: Update internship (Recruiter/Admin)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Updated
+
+    delete:
+      tags: [Internships]
+      summary: Delete internship (Recruiter/Admin)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted
+
+  /internships/{id}/applicants:
+    get:
+      tags: [Internships]
+      summary: View applicants for an internship (Recruiter)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Applicants list
+
+  /applications:
+    post:
+      tags: [Applications]
+      summary: Apply for internship (Candidate only)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [internshipId]
+              properties:
+                internshipId:
+                  type: string
+                resumeUrl:
+                  type: string
+                coverLetter:
+                  type: string
+      responses:
+        '201':
+          description: Application submitted
+
+  /applications/my:
+    get:
+      tags: [Applications]
+      summary: Get my applications (Candidate)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Applications list
+
+  /applications/{id}/status:
+    patch:
+      tags: [Applications]
+      summary: Update application status (Recruiter/Admin)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [SHORTLISTED, INTERVIEW_SCHEDULED, REJECTED, SELECTED]
+      responses:
+        '200':
+          description: Status updated
+
+  /dashboard/recruiter:
+    get:
+      tags: [Dashboard]
+      summary: Recruiter dashboard stats
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data
+
+  /dashboard/admin:
+    get:
+      tags: [Dashboard]
+      summary: Admin dashboard stats
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data
