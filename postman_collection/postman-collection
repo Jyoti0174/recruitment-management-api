@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "50495b73-d981-4592-8c5a-ec1da2c734d3",
+    "name": "internship & recruitment API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55821961",
+    "_collection_link": "https://go.postman.co/collection/55821961-50495b73-d981-4592-8c5a-ec1da2c734d3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/auth/register",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/auth/profile",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Internship",
+      "item": [
+        {
+          "name": "Get all internship",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create internship",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get internship by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship/{id}",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update internship",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship/{id}",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete internship",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship/{id}",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View applicants",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/internship/{id}/applicants",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "internship",
+                "{id}",
+                "applicants"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "apply for internship",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/applications",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "applications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/applications/my",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update applications status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/applications/{id}/status",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{id}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Recruiter dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/dashboard/recruiter",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "recruiter"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://recruitment-management-api.onrender.com/api/dashboard/admin",
+              "protocol": "https",
+              "host": [
+                "recruitment-management-api",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "admin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
