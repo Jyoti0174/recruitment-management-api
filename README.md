@@ -1,5 +1,11 @@
 # 🚀 Internship & Recruitment Management Backend
 
+## 🌐 Live Links
+
+- **Live API:** https://recruitment-management-api.onrender.com
+- **Swagger Docs:** https://recruitment-management-api.onrender.com/api-docs
+- **Health Check:** https://recruitment-management-api.onrender.com/health
+
 A production-ready REST API backend for managing internships, candidates, and recruiters.
 
 ## 🛠 Tech Stack
